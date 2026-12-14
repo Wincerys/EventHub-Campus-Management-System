@@ -1,39 +1,28 @@
+# syntax=docker/dockerfile:1
 
-
-# Stage 1: Build the application
-FROM openjdk:17-jdk-slim AS build
-
-# Install Maven
-RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
-
-# Set working directory
+# ---- Stage 1: build (backend + frontend via frontend-maven-plugin) ----
+FROM eclipse-temurin:17-jdk AS build
 WORKDIR /app
 
-# Copy pom.xml and download dependencies (for caching)
-COPY pom.xml .
-RUN mvn dependency:go-offline -B
+# Resolve Maven dependencies first so they are cached between source changes
+COPY .mvn/ .mvn/
+COPY mvnw pom.xml ./
+RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
 
-# Copy source code
-COPY src ./src
-COPY frontend ./frontend
+COPY frontend/ frontend/
+COPY src/ src/
+RUN ./mvnw -B package -DskipTests
 
-# Build the application (this will also build the frontend)
-RUN mvn clean package -DskipTests
-
-# Stage 2: Runtime
-FROM openjdk:17-jdk-slim
-
-# Set working directory
+# ---- Stage 2: runtime (JRE only, non-root) ----
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 
-# Copy the built JAR from build stage
+RUN useradd --system --create-home app \
+ && mkdir -p /app/uploads \
+ && chown app:app /app/uploads
+USER app
+
 COPY --from=build /app/target/*.jar app.jar
 
-# Create uploads directory
-RUN mkdir -p uploads
-
-# Expose port
 EXPOSE 8080
-
-# Run the application
 ENTRYPOINT ["java", "-jar", "app.jar"]

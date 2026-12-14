@@ -1,0 +1,11 @@
+.git
+**/node_modules
+frontend/dist
+frontend/node
+target
+uploads
+*.log
+*.mv.db
+.env
+*.mp4
+*.pdf
