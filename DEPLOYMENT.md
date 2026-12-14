@@ -16,12 +16,12 @@ This document provides instructions for deploying the RMIT COSC2299 SEPT Major P
 
 ### Running the Application
 
-1. Ensure Java 17 and Maven are installed.
+1. Ensure Java 17+ is installed (the Maven wrapper fetches Maven).
 
 2. Clone the repository:
    ```bash
-   git clone https://github.com/cosc2299-2025/team-project-group-p03-08.git
-   cd team-project-group-p03-08
+   git clone https://github.com/Wincerys/EventHub-Campus-Management-System.git
+   cd EventHub-Campus-Management-System
    ```
 
 3. Run the application:
@@ -35,7 +35,7 @@ The Maven build will automatically install Node.js, build the frontend, and star
 
 ### Database
 
-By default, the application uses H2 in-memory database for development. For production-like setup, configure MySQL.
+The application uses MySQL (`localhost:3306/eventsdb` by default). Start one with `docker compose -f docker/docker-compose.yml up -d mysql`. Tests use an in-memory H2 database and need no MySQL.
 
 ## Docker Deployment
 
