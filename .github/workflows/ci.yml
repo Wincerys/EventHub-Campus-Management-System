@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # Backend tests run against in-memory H2 (see src/test/resources/application-test.properties)
+      - name: Backend tests
+        run: ./mvnw -B test -Dskip.installnodenpm -Dskip.npm
+
+      # Full build: installs Node, runs `npm ci` + `vite build`, bundles it into the Spring Boot jar
+      - name: Package app (backend + frontend)
+        run: ./mvnw -B package -DskipTests
+
+      - name: Docker image builds
+        run: docker build -t eventhub:ci .
