@@ -61,8 +61,10 @@ async function apiFetch(url, options = {}) {
     options.body = JSON.stringify(options.body);
   }
   
-  // Ensure API calls go to the backend server
-  const baseUrl = 'http://localhost:8080';
+  // Same-origin by default: in production Spring Boot serves the built frontend,
+  // and in dev Vite proxies /api to the backend (see vite.config.js).
+  // Set VITE_API_BASE_URL to point the frontend at a backend elsewhere.
+  const baseUrl = import.meta.env.VITE_API_BASE_URL ?? '';
   const fullUrl = url.startsWith('/') ? `${baseUrl}${url}` : url;
   
   const res = await fetch(fullUrl, { ...options, headers });

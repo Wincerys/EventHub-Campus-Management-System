@@ -70,7 +70,8 @@
       <artifactId>spring-boot-maven-plugin</artifactId>
     </plugin>
 
-    <!-- Frontend: Node + npm install + npm run build (all in generate-resources) -->
+    <!-- Frontend: Node + npm ci + npm run build (all in generate-resources).
+         Skip it for fast backend-only builds with: -Dskip.installnodenpm -Dskip.npm -->
     <plugin>
       <groupId>com.github.eirslett</groupId>
       <artifactId>frontend-maven-plugin</artifactId>
@@ -86,19 +87,19 @@
             <goal>install-node-and-npm</goal>
           </goals>
           <configuration>
-            <nodeVersion>v20.11.0</nodeVersion>
-            <npmVersion>10.2.0</npmVersion>
+            <!-- Vite 7 needs Node 20.19+ / 22.12+ -->
+            <nodeVersion>v22.14.0</nodeVersion>
           </configuration>
         </execution>
 
         <execution>
-          <id>npm-install</id>
+          <id>npm-ci</id>
           <phase>generate-resources</phase>
           <goals>
             <goal>npm</goal>
           </goals>
           <configuration>
-            <arguments>install</arguments>
+            <arguments>ci --no-audit --no-fund</arguments>
           </configuration>
         </execution>
 
