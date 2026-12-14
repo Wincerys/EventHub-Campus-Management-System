@@ -20,12 +20,12 @@
 
 ## 👥 Team Members
 
-- Lakshay Arora (s3988616)
-- Lakshay Sachdeva (s3976417)
-- Wong Hon Jun (s4060180)
-- Low Wei Hong (s4109131)
-- **Jatanjeet Singh (s4007591)** - *Portfolio Showcase*
-- Dinesh Amarakone (s3837218)
+- Lakshay Arora
+- Lakshay Sachdeva
+- Wong Hon Jun
+- Low Wei Hong
+- **Jatanjeet Singh** - *Portfolio Showcase*
+- Dinesh Amarakone
 
 ---
 
@@ -73,89 +73,97 @@ EventHub is a modern web platform designed for RMIT University's campus communit
 ## 🛠️ Technology Stack
 
 **Backend**
-- Java 17 + Spring Boot
-- MySQL Database
-- Spring Security (JWT Authentication)
-- Maven Build Tool
+- Java 17 + Spring Boot 3.3 (Spring Web, Spring Data JPA)
+- MySQL 8 (H2 in-memory for tests)
+- JWT authentication with BCrypt password hashing
+- Maven (wrapper included)
 
 **Frontend**
-- React 18 + Vite
-- Modern responsive UI
+- React 19 + Vite 7
+- TanStack Query, React Router, Recharts
 
 **DevOps**
-- Docker + Docker Compose
-- GitHub Actions (CI/CD)
-- JUnit 5 Testing
+- Docker (multi-stage build) + Docker Compose
+- Kubernetes manifests (`k8s/`)
+- GitHub Actions CI: tests, full build, Docker image build
+- JUnit 5 + MockMvc tests (99 backend tests)
 
 **Architecture**
-- Modular Monolithic Design
-- MVC Pattern
-- RESTful API Architecture
-- Redis Caching Layer
+- Modular monolith: Spring Boot serves the REST API and the built React app from one jar
+- MVC pattern, RESTful API
 
 📄 **For architecture decisions and system design, see Section 6 of [SRS.pdf](SRS.pdf)**
 
 ---
 
-## 📦 Installation & Setup
+## 📦 Running It
 
 ### Prerequisites
-- Java 17 or later
-- Node.js 16+ and npm
-- Docker & Docker Compose
-- MySQL 8.0+ (or use Docker setup)
+- Java 17+ (the Maven wrapper downloads Maven, and the build downloads its own Node.js)
+- Docker, for the MySQL database (or your own MySQL 8 server)
 
-### Quick Start with Docker
+### Option 1: Everything in Docker
 
 ```bash
-# Clone the repository
-git clone https://github.com/Wincerys/Full-Stack-E-Commerce-Application.git
-cd Full-Stack-E-Commerce-Application
-
-# Build and run with Docker Compose
-docker-compose up --build
-
-# Access the application
-# Frontend: http://localhost:3000
-# Backend API: http://localhost:8080/api
+git clone https://github.com/Wincerys/EventHub-Campus-Management-System.git
+cd EventHub-Campus-Management-System
+docker compose -f docker/docker-compose.yml up --build
 ```
 
-### Local Development Setup
+- App: http://localhost:8080
+- Adminer (database UI): http://localhost:8081
+
+### Option 2: Local development
 
 ```bash
-# Backend setup
-cd backend
-mvn clean install
-mvn spring-boot:run
+# 1. Start just the database
+docker compose -f docker/docker-compose.yml up -d mysql
 
-# Frontend setup (in new terminal)
+# 2. Build the frontend into the app and start the backend on :8080
+./mvnw spring-boot:run          # Windows: mvnw.cmd spring-boot:run
+
+# 3. (Optional) frontend with hot reload on :5173, proxying /api to :8080
 cd frontend
-npm install
+npm ci
 npm run dev
+```
+
+On first start the app seeds an admin account: `admin@eventhub.com` / `Admin123!`.
+
+### Configuration
+
+Defaults are for local development only. Override them with environment variables:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SPRING_DATASOURCE_URL` | `jdbc:mysql://localhost:3306/eventsdb...` | Database connection |
+| `SPRING_DATASOURCE_USERNAME` / `_PASSWORD` | `events` / `abc` | Database credentials |
+| `APP_JWT_SECRET` | `dev-super-secret-change-me` | JWT signing key: **change it outside local dev** |
+| `APP_UPLOADDIR` | `uploads` | Where uploaded photos are stored |
+| `VITE_API_BASE_URL` (build time) | same origin | Point the frontend at a backend on another host |
+
+---
 
 ## 🧪 Testing
 
 ```bash
-# Run backend tests
-cd backend
-mvn test
+# Backend tests: run on an in-memory H2 database, no MySQL needed
+./mvnw test -Dskip.installnodenpm -Dskip.npm
 
-# Run frontend tests
-cd frontend
-npm test
+# Full build (tests + frontend + runnable jar in target/)
+./mvnw package
 ```
 
-**Test Coverage:** Comprehensive JUnit 5 tests for all business logic and API endpoints
+`-Dskip.installnodenpm -Dskip.npm` skips the frontend build for faster backend-only runs.
 
 ---
 
 ## 📚 Documentation
 
 - **[SRS.pdf](SRS.pdf)** - Complete system requirements and architecture
+- **[DEPLOYMENT.md](DEPLOYMENT.md)** - Docker and Kubernetes deployment
+- **[IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md)** - Admin UI/UX feature summary
 - **[LICENSE](LICENSE)** - Usage terms and academic integrity notice
-- **Sprint Documentation** - Meeting notes, retrospectives, burn-down charts (in `/docs`)
-- **API Documentation** - RESTful endpoint specifications (in `/docs/api`)
-- **User Guide** - Application user manual (in `/docs`)
 
 ---
 
