@@ -19,6 +19,53 @@ export default function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState({ name: "" });
 
+  // Hooks run on every render (React requires the same order each time);
+  // the queries only fetch once the user is signed in.
+  const {
+    data: profile,
+    isLoading: profileLoading,
+    error: profileError,
+  } = useQuery({
+    queryKey: ["profile"],
+    queryFn: getMyProfile,
+    enabled: authed,
+  });
+
+  const {
+    data: myRsvps = [],
+    isLoading: rsvpLoading,
+  } = useQuery({
+    queryKey: ["my-rsvps"],
+    queryFn: getMyRsvps,
+    enabled: authed,
+  });
+
+  const {
+    data: allEvents = [],
+    isLoading: eventsLoading,
+  } = useQuery({
+    queryKey: ["events"],
+    queryFn: () => getEvents(),
+    enabled: authed,
+  });
+
+  const {
+    data: myEvents = [],
+    isLoading: myEventsLoading,
+  } = useQuery({
+    queryKey: ["my-events"],
+    queryFn: () => getMyEvents(0, 5),
+    enabled: authed && profile?.role === "ORGANIZER",
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: updateMyProfile,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["profile"] });
+      setIsEditing(false);
+    },
+  });
+
   // If not logged in, show friendly prompt
   if (!authed) {
     return (
@@ -32,48 +79,6 @@ export default function ProfilePage() {
       </section>
     );
   }
-
-  const {
-    data: profile,
-    isLoading: profileLoading,
-    error: profileError,
-  } = useQuery({
-    queryKey: ["profile"],
-    queryFn: getMyProfile,
-  });
-
-  const {
-    data: myRsvps = [],
-    isLoading: rsvpLoading,
-  } = useQuery({
-    queryKey: ["my-rsvps"],
-    queryFn: getMyRsvps,
-  });
-
-  const {
-    data: allEvents = [],
-    isLoading: eventsLoading,
-  } = useQuery({
-    queryKey: ["events"],
-    queryFn: () => getEvents(),
-  });
-
-  const {
-    data: myEvents = [],
-    isLoading: myEventsLoading,
-  } = useQuery({
-    queryKey: ["my-events"],
-    queryFn: () => getMyEvents(0, 5),
-    enabled: profile?.role === "ORGANIZER",
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: updateMyProfile,
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["profile"] });
-      setIsEditing(false);
-    },
-  });
 
   const handleEdit = () => {
     setIsEditing(true);

@@ -7,6 +7,24 @@ import EmptyState from "../components/EmptyState.jsx";
 export default function MyRsvpsPage() {
   const authed = isAuthed();
 
+  // Hooks run on every render (React requires the same order each time);
+  // the queries only fetch once the user is signed in.
+  const {
+    data: events = [],
+    isLoading: eLoading,
+    error: eErr,
+  } = useQuery({ queryKey: ["events"], queryFn: () => getEvents(), enabled: authed });
+
+  const {
+    data: myRsvps = [],
+    isLoading: rLoading,
+    error: rErr,
+  } = useQuery({
+    queryKey: ["my-rsvps"],
+    queryFn: getMyRsvps,
+    enabled: authed,
+  });
+
   if (!authed) {
     return (
       <section className="container">
@@ -19,22 +37,6 @@ export default function MyRsvpsPage() {
       </section>
     );
   }
-
-  const {
-    data: events = [],
-    isLoading: eLoading,
-    error: eErr,
-  } = useQuery({ queryKey: ["events"], queryFn: () => getEvents() });
-
-  const {
-    data: myRsvps = [],
-    isLoading: rLoading,
-    error: rErr,
-  } = useQuery({
-    queryKey: ["my-rsvps"],
-    queryFn: getMyRsvps,
-    enabled: authed,
-  });
 
   if (eLoading || rLoading) {
     return (
