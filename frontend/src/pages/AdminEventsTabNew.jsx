@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { 
@@ -30,11 +30,7 @@ export default function AdminEventsTabNew() {
   const [editModal, setEditModal] = useState(null);
   const [deleteModal, setDeleteModal] = useState(null);
 
-  useEffect(() => {
-    loadEvents();
-  }, [statusFilter]);
-
-  const loadEvents = async () => {
+  const loadEvents = useCallback(async () => {
     setLoading(true);
     const headers = authHeaders();
     try {
@@ -49,7 +45,11 @@ export default function AdminEventsTabNew() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [statusFilter]);
+
+  useEffect(() => {
+    loadEvents();
+  }, [loadEvents]);
 
   const handleApprove = async () => {
     if (!approveModal) return;

@@ -29,8 +29,10 @@ export default function AdminUsersTabNew() {
   const [roleModal, setRoleModal] = useState(null);
   const [newRole, setNewRole] = useState("");
 
+  // Load once on open; filters apply when the user runs a search.
   useEffect(() => {
     loadUsers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadUsers = async () => {

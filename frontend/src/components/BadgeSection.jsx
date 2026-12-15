@@ -32,7 +32,6 @@ export default function BadgeSection() {
 
   const earnedBadgeIds = new Set(myBadges.map((b) => b.id));
   const earnedBadges = allBadges.filter((b) => earnedBadgeIds.has(b.id));
-  const lockedBadges = allBadges.filter((b) => !earnedBadgeIds.has(b.id));
 
   const badgesToShow = showAll ? allBadges : earnedBadges;
 

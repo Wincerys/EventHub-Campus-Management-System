@@ -1,6 +1,5 @@
-import { createContext, useContext, useState, useEffect } from "react";
-
-const AuthContext = createContext(null);
+import { useState, useEffect } from "react";
+import { AuthContext } from "./authContextValue";
 
 export function AuthProvider({ children }) {
   const [isAuthed, setIsAuthed] = useState(!!localStorage.getItem("authToken"));
@@ -30,10 +29,3 @@ export function AuthProvider({ children }) {
   );
 }
 
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
-  }
-  return context;
-}

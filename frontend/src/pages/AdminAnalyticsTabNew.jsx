@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { 
@@ -35,11 +35,7 @@ export default function AdminAnalyticsTabNew() {
   const [recentActivity, setRecentActivity] = useState([]);
   const [organizerLeaderboard, setOrganizerLeaderboard] = useState([]);
 
-  useEffect(() => {
-    loadAnalytics();
-  }, [dateRange]);
-
-  const loadAnalytics = async () => {
+  const loadAnalytics = useCallback(async () => {
     setLoading(true);
     const headers = authHeaders();
 
@@ -61,7 +57,11 @@ export default function AdminAnalyticsTabNew() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [dateRange]);
+
+  useEffect(() => {
+    loadAnalytics();
+  }, [loadAnalytics]);
 
   const StatCard = ({ title, value, icon: Icon, color, subtitle }) => (
     <div className="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow">

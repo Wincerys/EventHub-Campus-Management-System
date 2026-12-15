@@ -18,7 +18,11 @@ export default function AdminEventsTab() {
     }
   }
 
-  useEffect(() => { load(); /* eslint-disable-next-line */ }, [status]);
+  // Reload when the status filter changes; text searches run when submitted.
+  useEffect(() => {
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
 
   return (
     <article className="card" style={{ padding: 12 }}>

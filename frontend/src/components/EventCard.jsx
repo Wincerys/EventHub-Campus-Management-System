@@ -1,9 +1,5 @@
 import { Link } from "react-router-dom";
 
-function initialLetter(s) {
-  return (s?.trim()?.charAt(0) || "E").toUpperCase();
-}
-
 function toMonthDay(ts) {
   const d = new Date(ts);
   return {

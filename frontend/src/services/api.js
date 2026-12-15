@@ -2,7 +2,7 @@
 // Backward-compat: some pages saved token under 'token'. Normalize to 'authToken'.
 let initialToken = localStorage.getItem("authToken") || localStorage.getItem("token") || null;
 if (initialToken && !localStorage.getItem("authToken")) {
-  try { localStorage.setItem("authToken", initialToken); } catch {}
+  try { localStorage.setItem("authToken", initialToken); } catch { /* storage unavailable: keep the in-memory token */ }
 }
 let authToken = initialToken;
 
@@ -13,12 +13,12 @@ export function setAuthToken(token) {
       localStorage.setItem("authToken", token);
       // keep legacy key in sync for any older code paths
       localStorage.setItem("token", token);
-    } catch {}
+    } catch { /* storage unavailable: keep the in-memory token */ }
   } else {
     try {
       localStorage.removeItem("authToken");
       localStorage.removeItem("token");
-    } catch {}
+    } catch { /* storage unavailable: nothing to clear */ }
   }
 }
 export function isAuthed() {
@@ -44,8 +44,8 @@ async function readError(res, { unauthMsg } = {}) {
       const t = await res.text();
       msg = t.replace(/<[^>]+>/g, "").trim() || msg; // strip HTML tags
     }
-  } catch (_) {}
-    if (res.status === 401) msg = unauthMsg || "You need to be logged in to do that.";
+  } catch { /* unreadable body: keep the HTTP status message */ }
+  if (res.status === 401) msg = unauthMsg || "You need to be logged in to do that.";
   if (res.status === 403) msg = "You don’t have permission for that.";
   if (res.status === 409) msg = "Conflict. Please refresh and try again.";
   if (res.status === 400) msg = "Please check your input.";

@@ -15,7 +15,7 @@ import LoginPage from "./pages/LoginPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ProfileDropdown from "./components/ProfileDropdown";
-import { useAuth } from "./contexts/AuthContext";
+import { useAuth } from "./contexts/authContextValue";
 import { getMyProfile, getAuthRole } from "./services/api";
 import HomePage from "./pages/HomePage.jsx";  
 
