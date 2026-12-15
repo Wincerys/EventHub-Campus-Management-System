@@ -85,8 +85,9 @@ EventHub is a modern web platform designed for RMIT University's campus communit
 **DevOps**
 - Docker (multi-stage build) + Docker Compose
 - Kubernetes manifests (`k8s/`)
-- GitHub Actions CI: tests, full build, Docker image build
+- GitHub Actions CI: backend and frontend tests, lint, full build, Docker image build
 - JUnit 5 + MockMvc tests (99 backend tests)
+- Vitest + React Testing Library frontend tests, ESLint
 
 **Architecture**
 - Modular monolith: Spring Boot serves the REST API and the built React app from one jar
@@ -152,6 +153,12 @@ Defaults are for local development only. Override them with environment variable
 
 # Full build (tests + frontend + runnable jar in target/)
 ./mvnw package
+
+# Frontend tests (Vitest + jsdom) and lint
+cd frontend
+npm ci
+npm test
+npm run lint
 ```
 
 `-Dskip.installnodenpm -Dskip.npm` skips the frontend build for faster backend-only runs.
