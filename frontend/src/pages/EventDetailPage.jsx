@@ -19,7 +19,6 @@ import {
   getAuthRole,
 } from "../services/api";
 import { useEffect, useState, useCallback, useMemo } from "react";
-// StaticMap removed per request; no map preview.
 
 export default function EventDetailPage() {
   const { id } = useParams();
