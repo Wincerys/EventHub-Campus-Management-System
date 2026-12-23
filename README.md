@@ -1,31 +1,6 @@
 # EventHub — Campus Event Management System
 
-> ⚠️ **ACADEMIC INTEGRITY NOTICE**  
-> This is a **team university project** completed for **RMIT University - COSC2299**.  
-> **See [LICENSE](LICENSE) for full terms.** This code is NOT licensed for academic reuse.
-
----
-
-## 🎓 Project Information
-
-**Course:** COSC2299 - Software Engineering: Process and Tools  
-**Institution:** RMIT University  
-**Semester:** 2025  
-**Team:** Group P03-08 (6 members)  
-**Methodology:** Agile Scrum (3 Sprints)  
-**Grade:** High Distinction (HD)  
-**Status:** ✅ Completed and Deployed
-
----
-
-## 👥 Team Members
-
-- Lakshay Arora
-- Lakshay Sachdeva
-- Wong Hon Jun
-- Low Wei Hong
-- **Jatanjeet Singh** - *Portfolio Showcase*
-- Dinesh Amarakone
+> Built as a university team project (team of 6, Agile Scrum over 3 sprints) and shared as a portfolio piece. See [LICENSE](LICENSE).
 
 ---
 
@@ -58,15 +33,13 @@ As a full-stack developer on this Scrum team, I contributed across all layers of
 
 ## 📋 About EventHub
 
-EventHub is a modern web platform designed for RMIT University's campus community to discover, manage, and participate in student events. The system enables:
+EventHub is a modern web platform designed for a university campus community to discover, manage, and participate in student events. The system enables:
 
 - **Students** to browse events, RSVP, and provide feedback
 - **Organizers** to create events, track attendance, upload galleries, and gather insights
 - **Administrators** to moderate content, manage users, and access analytics
 
 **Key Features:** Event management, smart recommendations, RSVP tracking, calendar view, photo galleries, admin dashboard, and public REST API.
-
-📄 **For complete requirements and specifications, see [SRS.pdf](SRS.pdf)**
 
 ---
 
@@ -92,8 +65,6 @@ EventHub is a modern web platform designed for RMIT University's campus communit
 **Architecture**
 - Modular monolith: Spring Boot serves the REST API and the built React app from one jar
 - MVC pattern, RESTful API
-
-📄 **For architecture decisions and system design, see Section 6 of [SRS.pdf](SRS.pdf)**
 
 ---
 
@@ -167,10 +138,9 @@ npm run lint
 
 ## 📚 Documentation
 
-- **[SRS.pdf](SRS.pdf)** - Complete system requirements and architecture
 - **[DEPLOYMENT.md](DEPLOYMENT.md)** - Docker and Kubernetes deployment
 - **[IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md)** - Admin UI/UX feature summary
-- **[LICENSE](LICENSE)** - Usage terms and academic integrity notice
+- **[LICENSE](LICENSE)** - Usage terms
 
 ---
 
@@ -186,8 +156,7 @@ npm run lint
 ✅ **High Code Quality:** Comprehensive testing, code reviews, and refactoring periods  
 ✅ **Production-Ready:** Fully containerized, CI/CD pipeline, and deployment-ready  
 ✅ **Team Collaboration:** Effective use of Scrum practices and collaborative tools  
-✅ **Technical Depth:** Modern architecture with Spring Boot, React, Docker, MySQL  
-✅ **Academic Success:** High Distinction grade demonstrating quality execution
+✅ **Technical Depth:** Modern architecture with Spring Boot, React, Docker, MySQL
 
 ---
 
@@ -211,22 +180,12 @@ Feel free to reach out to discuss technical implementation details or my specifi
 
 ---
 
-## ⚠️ Academic Integrity
-
-**For Students:** This code is **NOT** available for academic use. See [LICENSE](LICENSE) for full terms. Copying this code constitutes plagiarism and will be detected. Write your own code.
-
-**For Recruiters:** This was a collaborative team project. My specific contributions are detailed above. I can explain any component I worked on and demonstrate understanding of the full system.
-
----
-
 ## 📄 License
 
-Copyright (c) 2025 COSC2299 Group P03-08 - RMIT University  
-All Rights Reserved - Academic Project Only
-
-See [LICENSE](LICENSE) file for complete terms.
+Copyright (c) 2025 Jatanjeet Singh and the EventHub team. All rights reserved.
+Shared as a portfolio piece; see [LICENSE](LICENSE).
 
 ---
 
 
-**Status:** ✅ Completed | 🎓 Graded (HD) | 📦 Deployed | 🔒 Academic Portfolio Only
+**Status:** ✅ Completed | 📦 Deployed

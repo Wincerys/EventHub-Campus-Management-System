@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document provides instructions for deploying the RMIT COSC2299 SEPT Major Project application. The application consists of a Spring Boot backend with an embedded React frontend, using MySQL as the database.
+This document provides instructions for deploying EventHub. The application consists of a Spring Boot backend with an embedded React frontend, using MySQL as the database.
 
 ## Prerequisites
 
